@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simran Paunikar · Cyber Security</title>
+<meta name="description" content="Simran Paunikar: final-year Cyber Security & IT Forensics student at the University of Limerick. Security tools for banking, healthcare, cloud and SOC.">
+<meta property="og:title" content="Simran Paunikar · Cyber Security">
+<meta property="og:description" content="Security tools for banking, healthcare, cloud and SOC. Graduating 2027, University of Limerick.">
+<meta property="og:image" content="assets/avatar.jpg">
+<link rel="icon" href="assets/avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0710; --bg2:#120c1c; --panel:#150f20; --line:#2a2038; --text:#efe8f7; --mute:#a497b8;
+  --pink:#ff4fa3; --purple:#a35cff; --cyan:#4dd2ff; --green:#3ddc97; --amber:#ffb84d;
+  --grad:linear-gradient(90deg,var(--pink),var(--purple));
+  --sans:"Space Grotesk",ui-sans-serif,system-ui,Segoe UI,Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 var(--sans);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(800px 500px at 85% -5%,#3a1450 0,transparent 60%),
+             radial-gradient(700px 500px at -10% 30%,#2a0f2e 0,transparent 60%),var(--bg)}
+a{color:inherit} .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+code,.mono{font-family:var(--mono)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);background:#0a0710cc;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.logo{font:600 17px var(--mono);text-decoration:none} .logo span{color:var(--pink)}
+nav .links{margin-left:auto;display:flex;gap:24px} nav .links a{color:var(--mute);text-decoration:none;font-size:15px}
+nav .links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font:600 15px var(--sans);text-decoration:none;border:1px solid var(--line);transition:.2s}
+.btn.primary{background:var(--grad);border:0;color:#fff;box-shadow:0 6px 30px #ff4fa355}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 40px #ff4fa377}
+.btn.ghost:hover{border-color:var(--purple);color:#fff}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center;padding:90px 0 70px}
+.kicker{font:600 13px var(--mono);letter-spacing:2px;color:var(--pink);text-transform:uppercase}
+h1{font-size:clamp(42px,6vw,72px);line-height:1.02;margin:14px 0 18px;letter-spacing:-1.5px}
+h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.term{font:15px var(--mono);color:var(--cyan);background:#07050c;border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:inline-block;min-width:min(100%,520px)}
+.term .p{color:var(--pink)} .cursor{display:inline-block;width:9px;height:18px;background:var(--cyan);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{color:var(--mute);font-size:18px;max-width:560px;margin:22px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.avatar{position:relative;justify-self:center;width:min(340px,80vw);aspect-ratio:1}
+.avatar img{width:100%;border-radius:50%;position:relative;z-index:1;border:3px solid #ffffff14}
+.avatar::before{content:"";position:absolute;inset:-14px;border-radius:50%;background:conic-gradient(var(--pink),var(--purple),var(--cyan),var(--pink));
+  filter:blur(18px);opacity:.55;animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge{position:absolute;z-index:2;font:600 12px var(--mono);padding:6px 12px;border-radius:999px;background:#150f20ee;border:1px solid var(--line);white-space:nowrap}
+.badge.b1{top:8%;right:-6%;color:var(--green)} .badge.b2{bottom:10%;left:-10%;color:var(--amber)}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:90px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.stat b{display:block;font:700 34px var(--mono);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--mute);font-size:14px}
+
+/* sections */
+section{padding:30px 0 80px}
+h2{font-size:clamp(30px,4vw,42px);margin:0 0 8px;letter-spacing:-.8px} h2 .n{font:600 16px var(--mono);color:var(--pink);margin-right:10px;vertical-align:middle}
+.sub{color:var(--mute);margin:0 0 30px}
+
+/* projects */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font:500 14px var(--sans);color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 15px;cursor:pointer;transition:.2s}
+.filters button.on,.filters button:hover{color:#fff;border-color:var(--pink);background:#ff4fa31a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:.25s;text-decoration:none}
+.card:hover{transform:translateY(-6px);border-color:#ff4fa366;box-shadow:0 18px 50px #00000088,0 0 0 1px #ff4fa322}
+.card .shot{aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line);background:#0b0f17}
+.card .shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:.5s}
+.card:hover .shot img{transform:scale(1.04)}
+.card .body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.tag{align-self:flex-start;font:600 11px var(--mono);letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:999px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.card h3{margin:12px 0 6px;font-size:21px;font-family:var(--mono)} .card p{color:var(--mute);font-size:15px;margin:0 0 14px}
+.metric{font:600 14px var(--mono);color:var(--green);margin-bottom:14px}
+.tech{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto} .tech span{font:12px var(--mono);color:#cfc4df;background:#21182f;padding:3px 9px;border-radius:6px}
+.card .go{margin-top:14px;font:600 14px var(--mono);color:var(--pink)}
+.card.hide{display:none}
+
+/* experience */
+.timeline{position:relative;margin-left:8px;border-left:2px solid var(--line);padding-left:30px}
+.job{position:relative;margin-bottom:34px}
+.job::before{content:"";position:absolute;left:-39px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--grad);box-shadow:0 0 14px var(--pink)}
+.job .when{font:13px var(--mono);color:var(--pink)} .job h3{margin:4px 0 2px;font-size:20px} .job .org{color:var(--mute);margin-bottom:8px}
+.job ul{margin:0;padding-left:18px;color:#d6cce5} .job li{margin-bottom:4px}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.sk{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.sk h4{margin:0 0 10px;font:600 13px var(--mono);letter-spacing:1.5px;text-transform:uppercase;color:var(--c)}
+.sk div{display:flex;flex-wrap:wrap;gap:7px} .sk span{font-size:14px;padding:4px 11px;border-radius:8px;background:#21182f}
+
+/* contact */
+.contact{text-align:center;background:linear-gradient(135deg,#2a1040,#150f20);border:1px solid var(--line);border-radius:24px;padding:56px 24px}
+.contact h2{margin-bottom:12px} .contact p{color:var(--mute);max-width:560px;margin:0 auto 26px}
+.contact .cta{justify-content:center}
+footer{color:var(--mute);font-size:14px;text-align:center;padding:40px 0}
+
+.reveal{opacity:0;transform:translateY(24px);transition:.7s ease} .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media (max-width:860px){.hero{grid-template-columns:1fr;padding-top:50px}.avatar{order:-1;width:220px}.stats{grid-template-columns:repeat(2,1fr)}nav .links{display:none}.badge{display:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top">simran<span>.sec</span></a>
+  <div class="links"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+  <a class="btn ghost" href="cv.pdf" target="_blank">Download CV</a>
+</div></nav>
+
+<main class="wrap" id="top">
+  <header class="hero">
+    <div>
+      <div class="kicker">Cyber Security · University of Limerick · Class of 2027</div>
+      <h1>Hi, I'm <span class="g">Simran</span>.<br>I build tools that catch attackers.</h1>
+      <div class="term"><span class="p">simran@ul</span>:~$ <span id="typed"></span><span class="cursor"></span></div>
+      <p class="lead">Final-year Cyber Security &amp; IT Forensics student building security tooling for the sectors that need it most: fraud detection for banks, patient-data protection for healthcare, cloud audits, and SOC threat detection.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">See my projects →</a>
+        <a class="btn ghost" href="https://github.com/simranpaunikar" target="_blank">GitHub</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/simran-paunikar-75a471303" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+    <div class="avatar">
+      <img src="assets/avatar.jpg" alt="Simran's cyber avatar">
+      <span class="badge b1">● open to graduate roles</span>
+      <span class="badge b2">🏁 picoCTF top 30%</span>
+    </div>
+  </header>
+
+  <div class="stats reveal">
+    <div class="stat"><b data-count="6">6</b><span>security tools on GitHub</span></div>
+    <div class="stat"><b data-count="35">35</b><span>automated tests, all passing</span></div>
+    <div class="stat"><b data-count="5">5</b><span>sectors: banking, health, cloud, SOC, DFIR</span></div>
+    <div class="stat"><b data-count="150">150+</b><span>pilot users secured, zero breaches</span></div>
+  </div>
+
+  <section id="projects" class="reveal">
+    <h2><span class="n">01</span>Projects</h2>
+    <p class="sub">Each one is tested, documented and solves a problem a real security team has.</p>
+    <div class="filters" id="filters">
+      <button class="on" data-f="all">All</button><button data-f="banking">💳 Banking</button><button data-f="health">🩺 Healthcare</button>
+      <button data-f="cloud">☁️ Cloud</button><button data-f="soc">🛡️ SOC</button><button data-f="dfir">🔍 Forensics</button>
+    </div>
+    <div class="grid">
+      <a class="card" data-s="banking" href="https://github.com/simranpaunikar/fraud-watch" target="_blank">
+        <div class="shot"><img src="assets/fraud.jpg" alt="fraud-watch dashboard" loading="lazy"></div>
+        <div class="body"><span class="tag" style="--c:var(--green)">Banking &amp; payments</span>
+          <h3>fraud-watch</h3><p>Card fraud detection: card testing, impossible travel, velocity and account takeover, with a fraud-ops dashboard.</p>
+          <div class="metric">▸ 5/5 fraud cards caught · 0 false alarms</div>
+          <div class="tech"><span>Python</span><span>statistics</span><span>haversine</span><span>pytest</span></div><div class="go">View code →</div></div></a>
+
+      <a class="card" data-s="health" href="https://github.com/simranpaunikar/pii-guardian" target="_blank">
+        <div class="shot"><img src="assets/pii.jpg" alt="pii-guardian report" loading="lazy"></div>
+        <div class="body"><span class="tag" style="--c:var(--purple)">Healthcare &amp; GDPR</span>
+          <h3>pii-guardian</h3><p>Finds and redacts patient and personal data. Validates cards, IBANs and PPSNs with their real checksums.</p>
+          <div class="metric">▸ 37/37 identifiers found · 42/42 decoys rejected</div>
+          <div class="tech"><span>Python</span><span>GDPR Art. 9</span><span>PCI DSS</span><span>regex</span></div><div class="go">View code →</div></div></a>
+
+      <a class="card" data-s="cloud" href="https://github.com/simranpaunikar/cloud-guard" target="_blank">
+        <div class="shot"><img src="assets/cloud.jpg" alt="cloud-guard report" loading="lazy"></div>
+        <div class="body"><span class="tag" style="--c:var(--amber)">Cloud security</span>
+          <h3>cloud-guard</h3><p>Read-only AWS audit: public S3, exposed databases, MFA, open SSH, CloudTrail, with a fix command for every finding.</p>
+          <div class="metric">▸ 11 CIS-style checks · tested on simulated AWS</div>
+          <div class="tech"><span>Python</span><span>boto3</span><span>AWS</span><span>moto</span></div><div class="go">View code →</div></div></a>
+
+      <a class="card" data-s="soc" href="https://github.com/simranpaunikar/log-sentinel" target="_blank">
+        <div class="shot"><img src="assets/log.jpg" alt="log-sentinel dashboard" loading="lazy"></div>
+        <div class="body"><span class="tag" style="--c:var(--cyan)">SOC · threat detection</span>
+          <h3>log-sentinel</h3><p>Detects SSH brute force, password spraying and successful break-ins in Linux logs, mapped to MITRE ATT&amp;CK.</p>
+          <div class="metric">▸ 4/4 attacks caught · false positives 3 → 0</div>
+          <div class="tech"><span>Python</span><span>MITRE ATT&amp;CK</span><span>Linux</span></div><div class="go">View code →</div></div></a>
+
+      <a class="card" data-s="soc" href="https://github.com/simranpaunikar/phish-analyzer" target="_blank">
+        <div class="shot"><img src="assets/phish.jpg" alt="phish-analyzer report" loading="lazy"></div>
+        <div class="body"><span class="tag" style="--c:var(--pink)">Email security</span>
+          <h3>phish-analyzer</h3><p>Triages suspicious emails: SPF/DKIM/DMARC, lookalike domains, deceptive links and risky attachments, scored 0–100.</p>
+          <div class="metric">▸ defanged indicators · analyst-ready report</div>
+          <div class="tech"><span>Python</span><span>email headers</span><span>DMARC</span></div><div class="go">View code →</div></div></a>
+
+      <a class="card" data-s="dfir" href="https://github.com/simranpaunikar/forensics-lab" target="_blank">
+        <div class="shot"><img src="assets/forensics.jpg" alt="evidence hasher output" loading="lazy"></div>
+        <div class="body"><span class="tag" style="--c:#ff8a4d">Digital forensics</span>
+          <h3>forensics-lab</h3><p>USB compromise investigation (dd, Autopsy, $MFT timestomping) plus a chain-of-custody evidence hashing tool.</p>
+          <div class="metric">▸ 12 deleted files recovered · court-ready report</div>
+          <div class="tech"><span>Autopsy</span><span>dd</span><span>SHA-256</span><span>NTFS</span></div><div class="go">View code →</div></div></a>
+    </div>
+  </section>
+
+  <section id="experience" class="reveal">
+    <h2><span class="n">02</span>Experience</h2>
+    <p class="sub">Security, compliance and people skills, in the public sector and a start-up.</p>
+    <div class="timeline">
+      <div class="job"><div class="when">Jun 2026 – Sep 2026</div><h3>Summer Student, National Building Control &amp; Market Surveillance Office</h3><div class="org">Dublin City Council</div>
+        <ul><li>Supported regulatory compliance and EU market-surveillance operations in a national public-sector office.</li>
+            <li>Compiled compliance reports and case data for cross-agency reporting under public-sector data-governance rules.</li></ul></div>
+      <div class="job"><div class="when">May 2025 – Aug 2025</div><h3>Cloud Security &amp; Project Lead</h3><div class="org">Emosense.ai · Student Inc., UL start-up incubator</div>
+        <ul><li>Led security and cloud integration of an AI MVP across Slack, Teams and Zoom: 150+ pilot users, zero data breaches under GDPR.</li>
+            <li>Built centralised logging with AWS CloudTrail and S3, cutting simulated incident investigation from 4 hours to 45 minutes.</li></ul></div>
+      <div class="job"><div class="when">Sep 2025 – present</div><h3>Student Career Ambassador</h3><div class="org">University of Limerick Careers Service</div>
+        <ul><li>Promote employer events; CreateHER leadership apprentice; mentored 28 Transition Year students through to pitching.</li></ul></div>
+      <div class="job"><div class="when">Sep 2023 – 2027</div><h3>BSc (Hons) Cyber Security &amp; IT Forensics</h3><div class="org">University of Limerick</div>
+        <ul><li>OT/ICS Security · Applied Cloud Computing · Machine Learning · Digital Forensics · Cryptography. Final-year project: Taekwondo Pattern Recognition (ML).</li></ul></div>
+    </div>
+  </section>
+
+  <section id="skills" class="reveal">
+    <h2><span class="n">03</span>Skills</h2>
+    <p class="sub">The toolkit behind the projects.</p>
+    <div class="skills">
+      <div class="sk" style="--c:var(--pink)"><h4>Forensics &amp; IR</h4><div><span>Autopsy</span><span>FTK Imager</span><span>Volatility</span><span>Wireshark</span><span>dd</span><span>Sysmon</span><span>chain of custody</span></div></div>
+      <div class="sk" style="--c:var(--amber)"><h4>Cloud &amp; hardening</h4><div><span>AWS</span><span>CloudTrail</span><span>S3</span><span>Azure</span><span>CIS benchmarks</span><span>iptables</span><span>fail2ban</span></div></div>
+      <div class="sk" style="--c:var(--cyan)"><h4>Code</h4><div><span>Python</span><span>Bash</span><span>PowerShell</span><span>SQL</span><span>Java</span><span>C</span><span>pytest</span><span>boto3</span></div></div>
+      <div class="sk" style="--c:var(--purple)"><h4>Governance</h4><div><span>GDPR</span><span>PCI DSS</span><span>MITRE ATT&amp;CK</span><span>OWASP</span><span>OT/ICS</span></div></div>
+      <div class="sk" style="--c:var(--green)"><h4>Certs &amp; CTF</h4><div><span>AWS Cloud Security Fundamentals</span><span>Cisco Intro to Cybersecurity</span><span>TryHackMe</span><span>picoCTF top 30%</span><span>Blue Team Labs</span></div></div>
+      <div class="sk" style="--c:#ff8a4d"><h4>Languages</h4><div><span>English</span><span>Hindi</span><span>Marathi</span><span>Arabic (intermediate)</span></div></div>
+    </div>
+  </section>
+
+  <section id="contact" class="reveal">
+    <div class="contact">
+      <h2>Let's work together</h2>
+      <p>I'm looking for a graduate role in SOC, digital forensics, cloud security, GRC or fraud from September 2027. Based in Ireland, with Stamp 1G from graduation (no sponsorship needed).</p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:23122668@studentmail.ul.ie">Email me</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/simran-paunikar-75a471303" target="_blank">LinkedIn</a>
+        <a class="btn ghost" href="cv.pdf" target="_blank">Download CV</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Simran Paunikar · built from scratch, hosted on GitHub Pages</footer>
+
+<script>
+// typing terminal
+const lines = ["catching card fraud for banks", "protecting patient data (GDPR Art. 9)", "auditing AWS for misconfigurations",
+               "hunting brute-force attacks in logs", "preserving evidence, hash by hash"];
+const el = document.getElementById("typed");
+let li = 0, ci = 0, del = false;
+(function type() {
+  const word = lines[li];
+  el.textContent = word.slice(0, ci);
+  if (!del && ci < word.length) ci++;
+  else if (!del) { del = true; return setTimeout(type, 1600); }
+  else if (ci > 0) ci--;
+  else { del = false; li = (li + 1) % lines.length; }
+  setTimeout(type, del ? 28 : 55);
+})();
+
+// project filters
+document.getElementById("filters").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  document.querySelectorAll("#filters button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll(".card").forEach(c => c.classList.toggle("hide", b.dataset.f !== "all" && c.dataset.s !== b.dataset.f));
+});
+
+// reveal on scroll
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), {threshold: .12});
+document.querySelectorAll(".reveal").forEach(s => io.observe(s));
+</script>
+</body>
+</html>
